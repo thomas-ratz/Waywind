@@ -54,6 +54,7 @@ public abstract class MapDrawContext {
     public FatePanel Fates { get; } = new();
     public virtual ISharedFateSource? SharedFateSource => null;
     public SharedFatePanel SharedFates { get; } = new();
+    public UnlocksPanel Unlocks { get; } = new();
     public QuickSetup QuickSetup { get; } = new();
     // True while loading or inside a duty, when Quick setup must not appear.
     public virtual bool QuickSetupBlocked => false;

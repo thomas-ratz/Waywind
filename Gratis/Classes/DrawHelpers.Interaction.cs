@@ -15,7 +15,8 @@ public static partial class DrawHelpers {
             if (ImGui.IsItemClicked(ImGuiMouseButton.Right))
                 return;
         }
-        if (marker is { OnRightClicked: { } rightClickAction } && ImGui.IsItemClicked(ImGuiMouseButton.Right)) {
+        if (marker is { OnRightClicked: { } rightClickAction } && ImGui.IsItemClicked(ImGuiMouseButton.Right)
+            && MapUpInput.ContextAllowed(MapDrawContext.Current.Config)) {
             rightClickAction.Invoke();
         }
 

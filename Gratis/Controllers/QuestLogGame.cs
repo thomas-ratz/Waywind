@@ -247,8 +247,9 @@ public sealed partial class QuestLogGame : IQuestLogSource, IDisposable {
                 || sequence != quest.Sequence || index < 0 || index >= Math.Clamp(quest.ObjectivesCount, 0, 24))
                 continue;
             ref var objective = ref quest.Objectives[index];
-            var text = objective.Objective.ToString();
-            var count = objective.ProgressText.ToString();
+            // Raw bytes carry item-link and colour macros; decode them as a game string.
+            var text = JournalPlainText(new Lumina.Text.ReadOnly.ReadOnlySeString(objective.Objective.AsSpan().ToArray()));
+            var count = JournalPlainText(new Lumina.Text.ReadOnly.ReadOnlySeString(objective.ProgressText.AsSpan().ToArray()));
             if (!string.IsNullOrWhiteSpace(text))
                 result[65536u + quest.QuestId] = (text, count);
         }

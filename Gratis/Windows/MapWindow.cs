@@ -65,6 +65,7 @@ public partial class MapWindow : Window, Rendering.IMapWindowHost {
         Rendering.MapDrawContext.Current.QuestLog.OnOpen(System.SystemConfig);
         Rendering.MapDrawContext.Current.Fates.OnOpen();
         Rendering.MapDrawContext.Current.SharedFates.OnOpen();
+        Rendering.MapDrawContext.Current.Unlocks.OnOpen();
         Rendering.MapDrawContext.Current.WindowPresets.OnOpen(System.SystemConfig.WindowPresetOptions,
             Service.Condition.IsBoundByDuty());
         WakeGhost();
@@ -96,6 +97,7 @@ public partial class MapWindow : Window, Rendering.IMapWindowHost {
         Rendering.MapDrawContext.Current.QuestLog.OnClose();
         Rendering.MapDrawContext.Current.Fates.OnClose();
         Rendering.MapDrawContext.Current.SharedFates.OnClose();
+        Rendering.MapDrawContext.Current.Unlocks.OnClose();
         Rendering.MapDrawContext.Current.WindowPresets.Cancel();
         windowFrame.ResetWindowInput();
         if (PlacePalette.Overlay.IsOpen)

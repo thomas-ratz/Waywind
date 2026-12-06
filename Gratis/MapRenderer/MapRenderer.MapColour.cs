@@ -20,8 +20,10 @@ public unsafe partial class MapRenderer {
     private void DrawColouredMapImage(IDalamudTextureWrap original, string source, Func<MapColourPixels> load) {
         var settings = System.SystemConfig.MapColour ??= new MapColourSettings();
         var coloured = mapColours.Get(source, original.Handle, settings.Parameters, load, out var pending);
-        if (!pending)
-            DrawMapImage(coloured ?? original);
+        if (pending)
+            return;
+        DrawMapImage(coloured ?? original);
+        DrawRegionLand();
     }
 
     private static MapColourPixels LoadMapPixels(string foregroundPath, string? backgroundPath = null) {

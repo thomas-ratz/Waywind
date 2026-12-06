@@ -19,6 +19,28 @@ public sealed partial class QuestLogGame {
 
     public void RequestDetail(uint id) => Volatile.Write(ref detailRequest, id);
 
+    private QuestLogQuest? lookup;
+
+    /// <summary>Any quest, for links to ones the log does not list; its map target is the quest giver.</summary>
+    public QuestLogQuest? Lookup(uint id) {
+        if (lookup?.RowId == id)
+            return lookup;
+        if (metadata?.GetValueOrDefault(id) is not { } data)
+            return null;
+        var done = Service.UnlockState.IsQuestCompleted(data.Row);
+        var text = ReadJournal(data.Row, done ? (byte)255 : (byte)0, false);
+        PlaceEntry[] targets = data.Row.IssuerLocation.ValueNullable is { } level && level.Map.ValueNullable is { } map
+            && float.IsFinite(level.X) && float.IsFinite(level.Z)
+            ? [new($"quest-log:{id}:giver", PlaceKind.Quest, data.Name, "", map.RowId, map.TerritoryType.RowId,
+                new global::System.Numerics.Vector2(level.X, level.Z)) { QuestRowId = id, Icon = data.Icon }]
+            : [];
+        return lookup = WithRequirements(new QuestLogQuest(id, data.Name, data.Level, data.Bucket, data.Icon, "",
+            data.Duty, targets) {
+            Expansion = data.Expansion, ExpansionIcon = data.Crest, ClientKnown = true, Completed = done,
+            Repeatable = data.Row.IsRepeatable, Description = text.Description, Rewards = text.Rewards,
+        }, data.Row);
+    }
+
     private void ClearHistory() {
         completedIds.Clear();
         completed = unaccepted = [];
@@ -27,6 +49,7 @@ public sealed partial class QuestLogGame {
         detailRequest = 0;
         details.Clear();
         journal.Clear();
+        lookup = null;
     }
 
     private void ReadHistory(long now) {
@@ -94,6 +117,9 @@ public sealed partial class QuestLogGame {
             Prerequisites = QuestLogText.FilterPrerequisites(string.Join('\n', previous)),
             MoreConditions = QuestLogText.MoreConditions(previous.Length, row.PreviousQuestJoin,
                 row.QuestLock.Any(q => q.RowId != 0)),
+            Unlocks = QuestUnlocks.Unlocks(row),
+            LeadsTo = QuestUnlocks.LeadsTo(row.RowId),
+            Downstream = QuestUnlocks.Downstream(row.RowId),
         };
     }
 

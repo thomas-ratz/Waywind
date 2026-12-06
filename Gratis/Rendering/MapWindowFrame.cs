@@ -32,6 +32,14 @@ public interface IMapWindowHost {
     void DrawToolbar();
     void DrawCoordinates(bool mapHovered, Vector2 offset);
     void DrawContextMenu(Vector2 offset);
+
+    // WoW-style navigation: up one map level, and the zone (or region) under a texture point on a region/world map.
+    void OpenParentMap() {
+    }
+
+    (uint MapId, string Name)? ZoneAt(Vector2 texture) => null;
+    void OpenMap(uint mapId) {
+    }
 }
 
 public sealed partial class MapWindowFrame {
@@ -39,6 +47,7 @@ public sealed partial class MapWindowFrame {
     public HoverFlags HoveredFlags { get; private set; }
     private bool isDragStarted;
     private Vector2 lastWindowSize;
+    private Vector2? zonePress;
     public bool Dragging => isDragStarted;
     public MoveHandleInput MoveHandle { get; } = new();
     public void ResetWindowInput() {
@@ -59,6 +68,7 @@ public sealed partial class MapWindowFrame {
         MapDrawContext.Current.QuestLog.Prepare(host, position, size);
         MapDrawContext.Current.Fates.Prepare(host, position, size);
         MapDrawContext.Current.SharedFates.Prepare(host, position, size);
+        MapDrawContext.Current.Unlocks.Prepare(host, position, size);
     }
 
     private static bool IsBoundedBy(Vector2 cursor, Vector2 min, Vector2 max) => cursor.X >= min.X && cursor.Y >= min.Y
@@ -81,7 +91,8 @@ public sealed partial class MapWindowFrame {
         MapDrawContext.Current.QuickSetup.Prepare(host);
         // The first-install panel takes pointer input exactly like the quest log panel does.
         var questInput = host.Config.IsGratis && (MapDrawContext.Current.QuestLog.InputActive
-            || MapDrawContext.Current.Fates.InputActive || MapDrawContext.Current.SharedFates.InputActive)
+            || MapDrawContext.Current.Fates.InputActive || MapDrawContext.Current.SharedFates.InputActive
+            || MapDrawContext.Current.Unlocks.InputActive)
             || MapDrawContext.Current.QuickSetup.InputActive;
         MapDrawContext.Current.ContextMenu.Prepare(host.Config);
         var assistanceInput = MapDrawContext.Current.Assistance?.InputActive == true
@@ -198,6 +209,7 @@ public sealed partial class MapWindowFrame {
             MapDrawContext.Current.QuestLog.Draw(host);
             MapDrawContext.Current.Fates.Draw(host);
             MapDrawContext.Current.SharedFates.Draw(host);
+            MapDrawContext.Current.Unlocks.Draw(host);
             if (!MapDrawContext.Current.Measure.InputActive && !questInput)
                 MapDrawContext.Current.ContextMenu.Draw(host, MapDrawOffset);
             host.Palette?.Draw(host.Config);
@@ -275,7 +287,8 @@ public sealed partial class MapWindowFrame {
         // Keep capture even if a panel button closed it during this frame's draw.
         if (panelInput || MapDrawContext.Current.QuickSetup.InputActive
             || host.Config.IsGratis && (MapDrawContext.Current.QuestLog.InputActive
-                || MapDrawContext.Current.Fates.InputActive || MapDrawContext.Current.SharedFates.InputActive)) {
+                || MapDrawContext.Current.Fates.InputActive || MapDrawContext.Current.SharedFates.InputActive
+                || MapDrawContext.Current.Unlocks.InputActive)) {
             isDragStarted = false;
             host.Flags |= ImGuiWindowFlags.NoMove;
             return;
@@ -305,13 +318,15 @@ public sealed partial class MapWindowFrame {
             host.Flags |= ImGuiWindowFlags.NoMove;
             return;
         }
+        if (ProcessMapNavigation(host))
+            return;
         if (host.Config.IsGratis && host.Config.GratisContextMenu) {
             if (ImGui.IsMouseDown(ImGuiMouseButton.Right)) {
                 isDragStarted = false;
                 return;
             }
         }
-        if (ImGui.IsItemClicked(ImGuiMouseButton.Right)) {
+        if (ImGui.IsItemClicked(ImGuiMouseButton.Right) && MapUpInput.ContextAllowed(host.Config)) {
             ImGui.OpenPopup("Gratis_Context_Menu");
         }
         else {
@@ -332,6 +347,42 @@ public sealed partial class MapWindowFrame {
 
         if (!host.Config.IsGratis || !host.Config.GratisContextMenu)
             host.DrawContextMenu(MapDrawOffset);
+    }
+
+    /// <summary>
+    /// The up-a-level button, and a click (not a drag) on a zone's land on a region or world map, which opens it.
+    /// Returns true when it handled the input this frame.
+    /// </summary>
+    private bool ProcessMapNavigation(IMapWindowHost host) {
+        var overMap = HoveredFlags.HasFlag(HoverFlags.WindowInnerFrame) && !HoveredFlags.HasFlag(HoverFlags.Toolbar)
+            && !(host.Config.IsGratis && FilterBarDrawing.PointerOver);
+        if (overMap && MapUpInput.UpClicked(host.Config)) {
+            isDragStarted = false;
+            zonePress = null;
+            host.OpenParentMap();
+            return true;
+        }
+
+        if (!host.Config.ClickZoneToOpen || !overMap && zonePress is null)
+            return false;
+        var texture = (ImGui.GetMousePos() - MapDrawOffset - host.Renderer.DrawPosition) / host.Renderer.Scale;
+        var overMarker = MapDrawContext.Current.MarkerTargets.Targets.Exists(t => t.Marker.IsHovered
+            && !Classes.DrawHelpers.IsRegionIcon(t.Marker.IconId));
+        var zone = overMarker ? null : host.ZoneAt(texture);
+        if (ImGui.IsMouseClicked(ImGuiMouseButton.Left))
+            zonePress = zone is null ? null : ImGui.GetMousePos();
+        if (zone is { } hovered && !ImGui.IsMouseDragging(ImGuiMouseButton.Left))
+            ImGui.SetTooltip($"{hovered.Name}: click to open");
+        if (zonePress is { } pressed && ImGui.IsMouseReleased(ImGuiMouseButton.Left)) {
+            zonePress = null;
+            var moved = Vector2.Distance(pressed, ImGui.GetMousePos()) > ImGui.GetIO().MouseDragThreshold;
+            if (!moved && zone is { } target) {
+                isDragStarted = false;
+                host.OpenMap(target.MapId);
+                return true;
+            }
+        }
+        return false;
     }
 
     private void ProcessMouseScroll(IMapWindowHost host) {

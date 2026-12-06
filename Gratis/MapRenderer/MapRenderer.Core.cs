@@ -85,6 +85,12 @@ public unsafe partial class MapRenderer : Rendering.IMapRendererHost, IDisposabl
     bool Rendering.IMapRendererHost.InstanceMap =>
         Service.Condition[global::Dalamud.Game.ClientState.Conditions.ConditionFlag.BoundByDuty];
     long Rendering.IMapRendererHost.ViewSession => viewSession;
+    // The open quest log is a side panel: the map centres and clamps in the space left of it.
+    Vector2? Rendering.IMapRendererHost.ViewportOverride =>
+        MathF.Max(Rendering.MapDrawContext.Current.QuestLog.Covered, Rendering.MapDrawContext.Current.Unlocks.Covered)
+            is > 0 and var covered
+            ? ImGui.GetContentRegionAvail() is var avail ? avail with { X = MathF.Max(1, avail.X - covered) } : null
+            : null;
     Vector2 Rendering.IMapRendererHost.CoordinateOffset(Vector2 position) => CoordinateOffset(position);
     void Rendering.IMapRendererHost.DrawBackgroundTexture() {
         using var image = Rendering.BenchmarkProbe.Measure(Rendering.BenchmarkSection.MapImage);

@@ -1,6 +1,9 @@
 ﻿using System.Linq;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using Dalamud.Utility;
+using System.Numerics;
+using Dalamud.Bindings.ImGui;
+using Gratis.Classes;
 using Gratis.Extensions;
 
 namespace Gratis.MapRenderer;
@@ -13,10 +16,42 @@ public partial class MapRenderer {
         for (var index = 0; index < count; index++) {
             ref var marker = ref agent->MapMarkers[index];
 
-            if (marker.MapMarker.IconId is 0)
+            // Zone land pieces are part of the map picture, drawn by DrawRegionLand, not markers.
+            if (marker.MapMarker.IconId is 0 || DrawHelpers.IsRegionIcon(marker.MapMarker.IconId))
                 continue;
 
             marker.Draw(DrawPosition, Scale);
+        }
+    }
+
+    /// <summary>
+    /// A region map's texture is only sea and background; the game draws each zone's land on top as its highlight
+    /// icon, centred on the zone's link marker at the icon's native size in map pixels. Drawn here at map scale with
+    /// the map texture, so the land zooms with the map and stays put while panning. The zone under the cursor is
+    /// brightened, as in the game.
+    /// </summary>
+    private unsafe void DrawRegionLand() {
+        if (!frame.ViewportReady)
+            return;
+        var agent = AgentMap.Instance();
+        var origin = ImGui.GetWindowPos() + DrawPosition;
+        uint hovered = 0;
+        if (ImGui.IsWindowHovered(ImGuiHoveredFlags.AllowWhenBlockedByActiveItem)
+            && ZoneClick.At((ImGui.GetMousePos() - origin) / Scale) is { } zone)
+            hovered = zone.MapId;
+        for (var index = 0; index < agent->MapMarkerCount; index++) {
+            ref var marker = ref agent->MapMarkers[index];
+            var icon = marker.MapMarker.IconId;
+            if (!DrawHelpers.IsRegionIcon(icon) || ZoneClick.Size(icon) is not { } size)
+                continue;
+            var texture = Rendering.MapDrawContext.Current.GetIcon(icon);
+            if (texture.Handle == default)
+                continue;
+            var centre = (new Vector2(marker.MapMarker.X, marker.MapMarker.Y) / 16f + DrawHelpers.GetMapCenterOffsetVector())
+                * Scale;
+            var shade = hovered != 0 && marker.DataKey == hovered ? 1f : .86f;
+            Rendering.MapTextureDrawing.DrawLayer(texture, origin + centre - size * Scale / 2, size * Scale,
+                new Vector4(shade, shade, shade, 1));
         }
     }
 

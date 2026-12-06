@@ -64,3 +64,10 @@ game artwork shown in screenshots here is copyright Square Enix. Gratis is a fan
 not affiliated with or endorsed by Square Enix.
 
 Design inspiration, with no code taken: the WoW addon OpenMap (seamless region view idea).
+
+## Changes in this fork
+
+This branch of thomas-ratz/Gratis is modified from t3sco's Gratis: an Unlocks panel in the Quest
+Log (unlocks grouped by duty type and level, quest routes, tracking an unlock with a map marker,
+job icons) and smaller quest log and map tweaks. These changes are by thomas-ratz, under the same
+AGPL-3.0 licence.

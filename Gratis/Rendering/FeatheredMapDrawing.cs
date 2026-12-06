@@ -22,7 +22,8 @@ internal static class FeatheredMapDrawing {
     }
 
     internal static void Draw(ImDrawListPtr list, DrawTexture texture, Vector2 imageMin, Vector2 imageSize, Vector2 min,
-        Vector2 max, float radius, float feather) {
+        Vector2 max, float radius, float feather, Vector4? tint = null) {
+        var ink = tint ?? Vector4.One;
         LastVertexCount = 0;
         var visibleMin = Vector2.Max(imageMin, min);
         var visibleMax = Vector2.Min(imageMin + imageSize, max);
@@ -49,7 +50,7 @@ internal static class FeatheredMapDrawing {
         DrawBinding.PushTexture(list, texture);
         list.PrimReserve(count * (Bands * 6 + 3), vertices);
         var first = DrawBinding.VertexIndex(list);
-        var white = ImGui.GetColorU32(Vector4.One);
+        var white = ImGui.GetColorU32(ink);
         list.PrimWriteVtx(center, (center - imageMin) / imageSize, white);
         for (var band = 0; band <= Bands; band++) {
             var t = band / (float)Bands;
@@ -57,7 +58,7 @@ internal static class FeatheredMapDrawing {
             var lo = min + new Vector2(inset);
             var hi = max - new Vector2(inset);
             var r = MathF.Max(0, radius - inset);
-            var color = ImGui.GetColorU32(Vector4.One with { W = t * t * (3 - 2 * t) });
+            var color = ImGui.GetColorU32(ink with { W = ink.W * t * t * (3 - 2 * t) });
             if (circle) {
                 for (var point = 0; point < count; point++) {
                     var angle = (point + .37f) * MathF.Tau / count;

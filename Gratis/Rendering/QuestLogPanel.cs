@@ -42,7 +42,7 @@ public sealed partial class QuestLogPanel {
     }
     /// <summary>Opens the log on one quest's detail, from a map marker. False when the log does not know the quest.</summary>
     public bool OpenQuest(uint rowId) {
-        if (presentation.Find(rowId) is not { } quest || !MapDrawContext.Current.Config.IsGratis || suspended)
+        if (Find(rowId) is not { } quest || !MapDrawContext.Current.Config.IsGratis || suspended)
             return false;
         OpenFromJournal();
         HideSearch();
@@ -53,6 +53,12 @@ public sealed partial class QuestLogPanel {
         detailQuest = quest;
         DetailOpen = true;
         return true;
+    }
+    // A quest the list hides (locked, or not listed at all) is looked up on its own, so links to it still open.
+    private QuestLogQuest? Find(uint rowId) {
+        var listed = presentation.Find(rowId);
+        return listed is null or { ClientKnown: false } && !MapDrawContext.Current.Config.QuestLogShowLocked
+            ? source?.Lookup(rowId) ?? listed : listed;
     }
     public void CloseFromJournal() {
         if (!MapDrawContext.Current.Config.QuestLogPinned) CloseLog(false);
@@ -73,6 +79,8 @@ public sealed partial class QuestLogPanel {
     public bool CapturesKeyboard => MapDrawContext.Current.Config.IsGratis
         && !MapDrawContext.Current.IsPvP && (keyboard && (PointerOver || searchOpen) || swallowEscape);
     public QuestLogLayout Layout { get; private set; }
+    // How much of the window's right side the open log (and a side-by-side detail) takes; the map viewport stops there.
+    public float Covered { get; private set; }
     public Vector4 Bounds => suspended ? Vector4.Zero : Layout.Panel;
     public bool ReservesSpace => !suspended && (IsOpen || Opacity > .001f);
     public Vector4 SearchBounds { get; private set; }
@@ -113,6 +121,7 @@ public sealed partial class QuestLogPanel {
         HideSearch();
         HoveredQuestId = 0;
         Layout = default;
+        Covered = 0;
         rows.Clear();
         sections.Clear();
         if (wasOpen) Closed?.Invoke();
@@ -153,15 +162,8 @@ public sealed partial class QuestLogPanel {
         if (host.Config.QuestLogPinned)
             IsOpen = true;
         if (detailQuest != null) {
-            if (Tab == QuestLogTab.Unaccepted && !detailQuest.ClientKnown && !host.Config.QuestLogShowLocked) {
-                detailQuest = null;
-                detailOpacity = 0;
-                CloseDetail();
-            }
-            else {
-                detailQuest = presentation.Find(detailQuest.RowId);
-                if (detailQuest == null) CloseDetail();
-            }
+            detailQuest = Find(detailQuest.RowId);
+            if (detailQuest == null) CloseDetail();
         }
         suspended = host.Palette?.IsOpen == true;
         var (min, max) = ChromeLayout.RawSafeBounds(position, size);
@@ -173,6 +175,9 @@ public sealed partial class QuestLogPanel {
             top = MathF.Max(top, MathF.Ceiling(handle.HitMax.Y + GratisTheme.Gap * s));
         }
         Layout = QuestLogLayout.Resolve(min, max, top, host.Config.EffectiveQuestLogWidth, s);
+        var left = DetailOpen && !Layout.DetailOverlay ? Layout.Detail.X : Layout.Panel.X;
+        Covered = IsOpen && !suspended && host.Config.IsGratis && !host.Config.MapCircle && !context.IsPvP
+            ? MathF.Max(0, max.X - left + GratisTheme.Gap * s) : 0;
         swallowEscape &= ImGui.IsKeyDown(ImGuiKey.Escape);
         var popup = ImGui.IsPopupOpen("", ImGuiPopupFlags.AnyPopupId | ImGuiPopupFlags.AnyPopupLevel);
         if (!suspended && !popup && IsOpen && (host.MapFocused || keyboard || PointerOver)

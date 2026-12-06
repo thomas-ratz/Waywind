@@ -32,7 +32,15 @@ public sealed record QuestLogQuest(uint RowId, string Name, ushort Level, QuestB
     // The game's own priority and hidden-from-map state for an accepted quest, read from its quest work every refresh.
     public bool Priority { get; init; }
     public bool Hidden { get; init; }
+    // What the quest opens up besides items, the quests that need it, and how many more follow those.
+    public IReadOnlyList<QuestLogUnlock> Unlocks { get; init; } = [];
+    public IReadOnlyList<QuestLogLink> LeadsTo { get; init; } = [];
+    public int Downstream { get; init; }
 }
+
+public sealed record QuestLogUnlock(string Kind, string Name, uint Icon);
+
+public sealed record QuestLogLink(uint RowId, string Name, ushort Level);
 
 public sealed record QuestLogRewards(uint Gil, uint? Exp, IReadOnlyList<QuestLogRewardItem> Items);
 
@@ -57,6 +65,8 @@ public interface IQuestLogSource {
     IItemTooltipSource? Items => null;
     bool Show(QuestLogQuest quest);
     void RequestDetail(uint id) { }
+    // Any quest by row id, for links to quests the log does not list (leads-to, unlock routes).
+    QuestLogQuest? Lookup(uint id) => null;
     // Abandons an accepted quest; true when the request was made. Callers ask the player to confirm first.
     bool Abandon(QuestLogQuest quest) => false;
 }

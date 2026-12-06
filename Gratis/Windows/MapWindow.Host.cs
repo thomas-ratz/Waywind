@@ -51,4 +51,13 @@ public partial class MapWindow {
         mapCoordinateBar.Draw(hovered, offset);
 
     void Rendering.IMapWindowHost.DrawContextMenu(Vector2 offset) => mapContextMenu.Draw(offset);
+
+    void Rendering.IMapWindowHost.OpenParentMap() => Classes.MapWindowComponents.MapToolbar.OpenParent();
+
+    (uint MapId, string Name)? Rendering.IMapWindowHost.ZoneAt(Vector2 texture) => Classes.ZoneClick.At(texture);
+
+    void Rendering.IMapWindowHost.OpenMap(uint mapId) {
+        System.SystemConfig.FollowPlayer = false;
+        System.IntegrationsController.OpenMap(mapId);
+    }
 }

@@ -73,6 +73,7 @@ public sealed partial class QuestLogPanel {
             }
             DrawRewards(quest.Rewards, text, s);
             if (DetailOpen) itemTooltip.Finish(source?.Items, s);
+            DrawUnlocks(quest, s);
             if (quest.Description.Length > 0) {
                 DetailHeading("DESCRIPTION", s);
                 ImGui.TextWrapped(quest.Description);
@@ -203,6 +204,31 @@ public sealed partial class QuestLogPanel {
         }
         DrawRewardGroup(rewards.Items, text.Counts, false, s);
         DrawRewardGroup(rewards.Items, text.Counts, true, s);
+    }
+
+    // What the quest opens up and where it leads, from Quest Atlas: content unlocks, then the quests that need it.
+    private void DrawUnlocks(QuestLogQuest quest, float s) {
+        if (quest.Unlocks.Count > 0) {
+            DetailHeading("UNLOCKS", s);
+            foreach (var unlock in quest.Unlocks)
+                DetailRow(unlock.Kind, unlock.Name, s);
+        }
+        if (quest.LeadsTo.Count == 0)
+            return;
+        DetailHeading("LEADS TO", s);
+        var further = quest.Downstream - quest.LeadsTo.Count;
+        if (further > 0) {
+            using var font = MapDrawContext.Current.GetChromeFont(GratisTheme.SmallTextSize * s, ChromeFontRole.Chip)?.Push();
+            ImGui.TextColored(GratisTheme.Secondary, $"{further} more quest{(further == 1 ? "" : "s")} further down the line");
+        }
+        foreach (var next in quest.LeadsTo) {
+            ImGui.PushID((int)next.RowId);
+            if (ImGui.Selectable($"Lv. {next.Level}  {next.Name}"))
+                OpenQuest(next.RowId);
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip("Open this quest");
+            ImGui.PopID();
+        }
     }
 
     private static void RewardMetric(string text, Vector4 ink, float s) {

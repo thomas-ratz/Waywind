@@ -54,8 +54,18 @@ public static class ViewportMath {
     }
 
     public static Vector2 ClampOffset(Vector2 offset, Vector2 frame, Vector2 texture, float scale, bool circle) {
-        var half = Vector2.Min(HalfFrame(frame, circle) / scale, texture / 2);
+        var half = ClampHalf(frame, texture, scale, circle);
         return Vector2.Clamp(offset, new Vector2(1024) - texture + half, new Vector2(1024) - half);
+    }
+
+    // How far (as a share of half the view) the map's edge may come into the view when the map is bigger than the
+    // view, so the map can breathe instead of stopping flush with the frame. A map smaller than the view stays centred.
+    public const float EdgeRoom = .3f;
+
+    private static Vector2 ClampHalf(Vector2 frame, Vector2 texture, float scale, bool circle) {
+        var view = HalfFrame(frame, circle) / scale;
+        return new Vector2(view.X < texture.X / 2 ? view.X * (1 - EdgeRoom) : texture.X / 2,
+            view.Y < texture.Y / 2 ? view.Y * (1 - EdgeRoom) : texture.Y / 2);
     }
 
     public readonly record struct BoundsFit(float Scale, Vector2 Offset, bool ContainsBoth);
@@ -118,7 +128,7 @@ public static class ViewportMath {
     }
 
     public static Vector2 ClampCenter(Vector2 center, Vector2 frame, Vector2 texture, float scale, bool circle) {
-        var half = Vector2.Min(HalfFrame(frame, circle) / scale, texture / 2);
+        var half = ClampHalf(frame, texture, scale, circle);
         return Vector2.Clamp(center, half, texture - half);
     }
 

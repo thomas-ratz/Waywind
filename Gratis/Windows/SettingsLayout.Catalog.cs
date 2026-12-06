@@ -398,6 +398,10 @@ public sealed partial class SettingsLayout {
         Add("FlagArrivalRadius", "Flag arrival radius", 1, 40, "%.1f yalms");
         Group("Chrome & motion", "Extras", Gratis);
         Add("GratisContextMenu", "Gratis context menu");
+        Add("MapUp", "Up a map level with", choices: "Off|Right click|Middle click|Back mouse button",
+            tip: "Zone -> region -> world, like World of Warcraft. With right click, the right-click menu moves to Ctrl+right-click.");
+        Add("ClickZoneToOpen", "Click a zone to open it",
+            tip: "On a region map, click a zone's land to open its map.");
         Add("ShowUpdateNotice", "Update notice",
             tip: "Shows a small notice in the top-right corner of the map when a new version of Gratis is available.");
         Add("ShowFeedbackButton", "Feedback button",

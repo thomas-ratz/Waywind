@@ -34,7 +34,8 @@ public sealed partial class ContextMenu {
     }
 
     public void Observe(MarkerInfo marker) {
-        if (!IsOpen && ImGui.IsItemHovered() && ImGui.IsMouseClicked(ImGuiMouseButton.Right)) {
+        if (!IsOpen && ImGui.IsItemHovered() && ImGui.IsMouseClicked(ImGuiMouseButton.Right)
+            && MapUpInput.ContextAllowed(MapDrawContext.Current.Config)) {
             candidate = marker;
             candidateFrame = ImGui.GetFrameCount();
         }
@@ -81,7 +82,8 @@ public sealed partial class ContextMenu {
             && !(host.Config.QuickFilterBar && FilterBarDrawing.InputActive)
             && !MapDrawContext.Current.WindowMoveInputBlocked
             && ImGui.IsWindowHovered(ImGuiHoveredFlags.AllowWhenBlockedByActiveItem)
-            && MapShape.Contains(ImGui.GetMousePos()) && ImGui.IsMouseClicked(ImGuiMouseButton.Right))
+            && MapShape.Contains(ImGui.GetMousePos()) && ImGui.IsMouseClicked(ImGuiMouseButton.Right)
+            && MapUpInput.ContextAllowed(host.Config))
             Open(host, ImGui.GetMousePos(), origin, candidateFrame == ImGui.GetFrameCount() ? candidate : null);
         if (IsOpen && map != host.Renderer.ViewedMapId) {
             IsOpen = false;

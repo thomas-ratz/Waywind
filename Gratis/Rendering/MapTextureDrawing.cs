@@ -59,6 +59,23 @@ public static class MapTextureDrawing {
             ImGui.GetColorU32(Vector4.One), rounding, flags);
     }
 
+    /// <summary>
+    /// Another layer of the map picture (a region's zone land pieces) at a screen rectangle, clipped and feathered
+    /// like the map texture itself rather than drawn as a marker.
+    /// </summary>
+    public static void DrawLayer(DrawTexture texture, Vector2 imageMin, Vector2 size, Vector4 tint) {
+        var min = ImGui.GetWindowPos();
+        var max = min + ImGui.GetWindowSize();
+        var rounding = MapShape.Rounding(ImGui.GetWindowSize());
+        if (MapShape.FeatherWidth > 0 || MapDrawContext.Current.Config.IsGratis && rounding > 0) {
+            FeatheredMapDrawing.Draw(ImGui.GetWindowDrawList(), texture, imageMin, size, min, max, rounding,
+                MathF.Max(.5f, MapShape.FeatherWidth), tint);
+            return;
+        }
+        ImGui.GetWindowDrawList().AddImage(texture.Handle, imageMin, imageMin + size, Vector2.Zero, Vector2.One,
+            ImGui.GetColorU32(tint));
+    }
+
     private static void DrawCircularImage(ImDrawListPtr list, DrawTexture texture, Vector2 imageMin, Vector2 imageSize,
         Vector2 min, Vector2 max, Vector2 visibleMin, Vector2 visibleMax) {
         var center = (min + max) / 2;

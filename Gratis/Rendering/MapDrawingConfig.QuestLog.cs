@@ -10,6 +10,8 @@ public partial class MapDrawingConfig {
     public float QuestLogWidth = 320;
     public bool QuestLogReplaceJournal = false;
     public bool QuestLogShowLocked = false;
+    // The unlock whose next quest is marked on the map ("kind|name"), or empty.
+    public string TrackedUnlock = "";
     public float EffectiveQuestLogWidth => Math.Clamp(float.IsFinite(QuestLogWidth) ? QuestLogWidth : 320, 240, 440);
     public void ResetQuestLog() {
         QuestLogOpenWithMap = false;
