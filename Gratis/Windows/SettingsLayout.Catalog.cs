@@ -49,12 +49,12 @@ public sealed partial class SettingsLayout {
                 + "and each step can be undone or skipped.");
 
         Group("Appearance", "Style");
-        Add("VisualStyle", "Visual style", choices: "Gratis|Classic");
+        Add("VisualStyle", "Visual style", choices: "Waywind|Classic");
         Add("MapCircle", "Circular map");
-        Group("Appearance", "Gratis style", Gratis);
+        Group("Appearance", "Waywind style", Gratis);
         Add("AccentColor", "Accent colour");
         Add("FramePreset", "Frame preset", choices: "Hairline|Double ring|Inset glow|Notched corners|Soft shadow|None");
-        Add("NeutralFrame", "Gratis frame style");
+        Add("NeutralFrame", "Waywind frame style");
         Add("FlatCornerRadius", "Corner radius", 0, 80, "%.0f px", when: c => c.NeutralFrame && !c.MapCircle);
         Group("Appearance", "Map recolour");
         Add("MapColour.Preset", "Recolour preset");
@@ -160,7 +160,7 @@ public sealed partial class SettingsLayout {
         Add("QuestLogRememberSearch", "Remember my search text");
         Add("QuestLogWidth", "Quest log panel width", 240, 440, "%.0f px");
         Group("Map", "Journal replacement", Gratis);
-        Add("QuestLogReplaceJournal", "Use the Gratis Quest Log instead of the game's Journal");
+        Add("QuestLogReplaceJournal", "Use the Waywind Quest Log instead of the game's Journal");
         Group("Map", "Window");
         Add("WindowPresets", "Window presets",
             tip: "Save up to five named window sizes and positions. Pick one to apply it, "
@@ -252,7 +252,7 @@ public sealed partial class SettingsLayout {
         Add("ShowPlayerIcon", "Player icon");
         Add("PlayerIconScale", "Player icon size", .1f, 4, "%.2fx", when: c => c.ShowPlayerIcon);
         Add("ScalePlayerCone", "Keep view cone the same size", tip: "Stops the cone growing and shrinking as you zoom.");
-        Group("Markers", "Gratis player", Gratis);
+        Group("Markers", "Waywind player", Gratis);
         Add("FlatPlayer", "Arrow and soft view cone");
         Add("PlayerArrowSmoothing", "Arrow smoothing", choices: "Off|Low|Medium|High",
             tip: "Smooths how the arrow and cone turn. Turning animations off turns them instantly.");
@@ -305,7 +305,7 @@ public sealed partial class SettingsLayout {
         Group("Chrome & motion", "Toolbar visibility", c => !c.IsGratis || (!c.AutoHideChrome && !c.PinChrome));
         Add("AlwaysShowToolbar", "Always show toolbar");
         Add("ShowToolbarOnHover", "Show toolbar on hover", when: c => !c.AlwaysShowToolbar);
-        Group("Chrome & motion", "Gratis toolbar", Gratis);
+        Group("Chrome & motion", "Waywind toolbar", Gratis);
         Add("SegmentedToolbar", "Split toolbar into groups");
         Add("IconSize", "Toolbar icon size", 12, 24, "%.0f px", when: c => c.SegmentedToolbar);
         Group("Chrome & motion", "Classic toolbar", Classic);
@@ -321,9 +321,9 @@ public sealed partial class SettingsLayout {
         Add("ShowSubAreaLabel", "Sub-area in title", when: c => !c.IsGratis);
         // Gratis always draws the location card, so this flag has no row. It stays in the catalog, never shown, so
         // old saves and shared profiles that carry it still load.
-        Group("Chrome & motion", "Gratis title", _ => false);
+        Group("Chrome & motion", "Waywind title", _ => false);
         Add("CompactTitle", "Location card");
-        Group("Chrome & motion", "Gratis title", Gratis);
+        Group("Chrome & motion", "Waywind title", Gratis);
         Add("LocationCardShows", "Location card shows", choices: "Area only|Zone|Zone + area|Region, zone and area",
             when: c => c.ShowTitleOnMap);
         Group("Chrome & motion", "Classic title", Classic);
@@ -354,7 +354,7 @@ public sealed partial class SettingsLayout {
             when: c => c.ShowTitleOnMap && c.TitleBackground && c.TitleBorder);
         Group("Chrome & motion", "Coordinates");
         Add("ShowCoordinateBar", "Coordinates");
-        Group("Chrome & motion", "Gratis coordinates", Gratis);
+        Group("Chrome & motion", "Waywind coordinates", Gratis);
         Add("CoordinatesShow", "Coordinates show", choices: "Player|Cursor|Both", when: c => c.ShowCoordinateBar);
         Add("ShowEorzeaTime", "Eorzean time in coordinates", when: c => c.ShowCoordinateBar,
             tip: "Use the coordinate card to show ET beside map coordinates.");
@@ -363,7 +363,7 @@ public sealed partial class SettingsLayout {
         Add("CoordinateTextColor", "Coordinate text colour", when: c => c.ShowCoordinateBar);
         Add("CoordinateBarFade", "Coordinate bar opacity", when: c => c.ShowCoordinateBar);
         Group("Chrome & motion", "Hover cards", Gratis);
-        Add("HoverCardStyle", "Hover card style", choices: "Gratis|Classic");
+        Add("HoverCardStyle", "Hover card style", choices: "Waywind|Classic");
         Add("HoverCardSwatch", "Marker swatch", when: c => c.HoverCardStyle == 0);
         Group("Chrome & motion", "Motion", Gratis);
         Add("InterfaceAnimations", "Animations", choices: "Full|Reduced|Off");
@@ -397,13 +397,13 @@ public sealed partial class SettingsLayout {
         Add("FlagArrival", "Flag arrival notification");
         Add("FlagArrivalRadius", "Flag arrival radius", 1, 40, "%.1f yalms");
         Group("Chrome & motion", "Extras", Gratis);
-        Add("GratisContextMenu", "Gratis context menu");
+        Add("GratisContextMenu", "Waywind context menu");
         Add("MapUp", "Up a map level with", choices: "Off|Right click|Middle click|Back mouse button",
             tip: "Zone -> region -> world, like World of Warcraft. With right click, the right-click menu moves to Ctrl+right-click.");
         Add("ClickZoneToOpen", "Click a zone to open it",
             tip: "On a region map, click a zone's land to open its map.");
         Add("ShowUpdateNotice", "Update notice",
-            tip: "Shows a small notice in the top-right corner of the map when a new version of Gratis is available.");
+            tip: "Shows a small notice in the top-right corner of the map when a new version of Waywind is available.");
         Add("ShowFeedbackButton", "Feedback button",
             tip: "A small button in the bottom-left corner of the map that opens the bug report page.");
 
@@ -455,16 +455,16 @@ public sealed partial class SettingsLayout {
         multiSelectCache ?? throw new InvalidOperationException("The catalog is not built.");
 
     private static readonly string[] GroupPriority = [
-        "Appearance/Profiles", "Appearance/Quick setup", "Appearance/Style", "Appearance/Gratis style", "Appearance/Classic frame", "Appearance/Map recolour",
+        "Appearance/Profiles", "Appearance/Quick setup", "Appearance/Style", "Appearance/Waywind style", "Appearance/Classic frame", "Appearance/Map recolour",
         "Appearance/Frame effects", "Appearance/Glass surfaces", "Appearance/Edge feather", "Appearance/Conic ring",
         "Map/Viewport", "Map/Zoom", "Map/Map labels", "Map/Zone changes", "Map/On open", "Map/Place search",
         "Map/Travel", "Map/Map links", "Map/Window", "Map/Spotlight", "Map/Edge pointers", "Map/Measure",
         "Markers/Visibility and interaction", "Markers/Game icon scale", "Markers/Marker colours and size",
-        "Markers/Legacy zoom scale", "Markers/Player", "Markers/Gratis player", "Markers/Pins and notes",
+        "Markers/Legacy zoom scale", "Markers/Player", "Markers/Waywind player", "Markers/Pins and notes",
         "Chrome & motion/Map opacity", "Chrome & motion/Chrome visibility", "Chrome & motion/Toolbar visibility",
-        "Chrome & motion/Gratis toolbar", "Chrome & motion/Classic toolbar", "Chrome & motion/Title",
-        "Chrome & motion/Gratis title", "Chrome & motion/Classic title", "Chrome & motion/Coordinates",
-        "Chrome & motion/Gratis coordinates", "Chrome & motion/Classic coordinates", "Chrome & motion/Chrome layout",
+        "Chrome & motion/Waywind toolbar", "Chrome & motion/Classic toolbar", "Chrome & motion/Title",
+        "Chrome & motion/Waywind title", "Chrome & motion/Classic title", "Chrome & motion/Coordinates",
+        "Chrome & motion/Waywind coordinates", "Chrome & motion/Classic coordinates", "Chrome & motion/Chrome layout",
         "Chrome & motion/Hover cards", "Chrome & motion/Motion", "Chrome & motion/Arrival notices",
         "Chrome & motion/Extras",
         "Filters/Categories in the list", "Filters/Lenses",

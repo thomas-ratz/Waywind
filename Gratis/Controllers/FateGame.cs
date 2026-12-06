@@ -71,7 +71,7 @@ public sealed unsafe class FateGame : IFateListSource {
             // Keep the last good list rather than throwing from inside the draw.
             if (!failureLogged) {
                 failureLogged = true;
-                Service.Log.Warning(error, "[Gratis] Could not sample the FATE table.");
+                Service.Log.Warning(error, "[Waywind] Could not sample the FATE table.");
             }
         }
     }

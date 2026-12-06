@@ -15,7 +15,7 @@ public sealed partial class SettingsLayout {
         var s = SettingsTheme.Scale;
         using (SettingsTheme.Font(14, ChromeFontRole.Title)) {
             ImGui.AlignTextToFramePadding();
-            ImGui.TextUnformatted("What's new in Gratis");
+            ImGui.TextUnformatted("What's new in Waywind");
         }
         SettingsTheme.Helper("The good stuff, newest first.");
         var first = true;

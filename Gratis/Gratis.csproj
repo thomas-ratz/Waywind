@@ -1,14 +1,14 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
     <PropertyGroup>
-        <Name>Gratis</Name>
-        <AssemblyName>Gratis</AssemblyName>
-        <InternalName>Gratis</InternalName>
+        <Name>Waywind</Name>
+        <AssemblyName>Waywind</AssemblyName>
+        <InternalName>Waywind</InternalName>
         <RootNamespace>Gratis</RootNamespace>
-        <Author>t3sco (based on Mappy by MidoriKami, harbingerftw)</Author>
-        <Version>0.1.3.0</Version>
+        <Author>thomas-ratz (fork of Gratis by t3sco, based on Mappy by MidoriKami, harbingerftw)</Author>
+        <Version>0.2.0.0</Version>
         <Punchline>A flat, minimal, quality-of-life-packed map.</Punchline>
-        <Description>Replaces the in-game map with a flat, minimal ImGui map: search, lenses, filters, travel offers, window presets and dozens of small QoL tweaks. Based on Mappy by MidoriKami and harbingerftw. Open with /gratis.</Description>
-        <RepoUrl>https://github.com/t3sco/Gratis</RepoUrl>
+        <Description>Replaces the in-game map with a flat, minimal ImGui map: search, lenses, filters, travel offers, window presets and dozens of small QoL tweaks. Based on Mappy by MidoriKami and harbingerftw. Open with /waywind. A fork of Gratis by t3sco, with an Unlocks panel and unlock tracking.</Description>
+        <RepoUrl>https://github.com/thomas-ratz/Waywind</RepoUrl>
         <Tags>map;mapping;overlay;utility</Tags>
         <CategoryTags>ui</CategoryTags>
         <AcceptsFeedback>true</AcceptsFeedback>

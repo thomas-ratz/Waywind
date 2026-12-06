@@ -24,7 +24,7 @@ public sealed class MainStoryObjective {
     public void Show(MapRendererFrame renderer, IEnumerable<PlaceEntry> entries, PlaceSearchContext search) {
         var context = MapDrawContext.Current;
         if (!context.Config.IsGratis) {
-            Message = "Main story Spotlight is available in Gratis style.";
+            Message = "Main story Spotlight is available in Waywind style.";
             return;
         }
         var objectives = entries.Concat(context.MarkerTargets.Entries).Where(IsObjective).ToArray();

@@ -31,6 +31,13 @@ public static class Changelog {
     private static readonly Dictionary<string, (string Text, string? Setting)> Parsed = new(StringComparer.Ordinal);
 
     public static IReadOnlyList<ChangelogRelease> Releases { get; } = Array.AsReadOnly(new[] {
+        new ChangelogRelease("0.2.0.0", "6 Dec 2026", "Hello, Waywind", [
+            new(ChangeKind.New, [
+                "Waywind is a fork of Gratis by t3sco, with its own name so it can live in its own plugin repository. Open it with /waywind. Older notes below are from Gratis.",
+                "An Unlocks panel in the Quest Log: every unlock grouped by duty type and sorted by level, with the quests that lead to it.",
+                "Track an unlock: its next quest stays under the search box and gets a marker on the map.",
+                "Class and job unlocks and quests show their job icon; other unlock quests use the blue unlock-quest marker."]),
+        ]),
         new ChangelogRelease("0.1.3.0", "28 Nov 2026", "Now in the stable release", [
             new(ChangeKind.Improved, [
                 "Gratis is now in the main plugin list, so you no longer need to turn on testing builds to get it. There are no other changes since 0.1.2.2."]),
@@ -71,10 +78,10 @@ public static class Changelog {
         ]),
         new ChangelogRelease("0.1.0.8", "1 Nov 2026", "Lighter on your frame time (and sorry for the spam)", [
             new(ChangeKind.New, [
-                "/gratis perf: times Gratis's own drawing while the map is open and tells you the average, the slowest frames, what costs the most and whether a garbage collection hit. The details go to dalamud.log if you want to share them."]),
+                "/waywind perf: times Gratis's own drawing while the map is open and tells you the average, the slowest frames, what costs the most and whether a garbage collection hit. The details go to dalamud.log if you want to share them."]),
             new(ChangeKind.Improved, [
                 "Sorry for the flurry of updates lately. This is the end of a performance pass, so it should be quiet for a while.",
-                "In a busy hub with the map open, the typical frame went from about 0.55 ms to about 0.28 ms and the average from 0.85 ms to 0.36 ms (measured with /gratis perf in Solution Nine). A boss fight sits around 0.19 ms.",
+                "In a busy hub with the map open, the typical frame went from about 0.55 ms to about 0.28 ms and the average from 0.85 ms to 0.36 ms (measured with /waywind perf in Solution Nine). A boss fight sits around 0.19 ms.",
                 "Frame outlines and glass edges now cost roughly a tenth of what they did, and use about a third of the vertices.",
                 "Hovering a marker used to add about 0.9 ms to a frame. It now adds almost nothing, and frames over 1 ms dropped from 5% to about 1.4%.",
                 "Much less garbage is created each frame (marker text, group members and outlines were the worst), so there are fewer small stutters.",
@@ -108,7 +115,7 @@ public static class Changelog {
                 "Settings are now sorted into Appearance, Map and Controls, each with its own sections, so nothing is buried.",
                 "Show advanced: fine-tuning stays out of the way until you want it. Search still finds everything.",
                 "One-click presets for Motion, Controls, Map fade, Glass, Frame effects, Map labels and Spotlight.",
-                "A What's new window appears once after an update. Reopen it any time with /gratis whatsnew.",
+                "A What's new window appears once after an update. Reopen it any time with /waywind whatsnew.",
                 "An up-one-level button on the location card takes you to the parent zone in one click.",
                 "Try On for gear in quest rewards, right from the right-click menu."]),
             new(ChangeKind.Improved, [

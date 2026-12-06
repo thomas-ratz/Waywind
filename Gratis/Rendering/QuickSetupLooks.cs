@@ -48,7 +48,7 @@ public static class QuickSetupLooks {
         return [
             Make("Default", "Light rounding and the map's original colours.", new(),
                 defaults.FlatCornerRadius, defaults.GlassEnabled, false),
-            Make("Gratis glass", "Rounder, frosted panels and a dark map.", glass, 48, true,
+            Make("Waywind glass", "Rounder, frosted panels and a dark map.", glass, 48, true,
                 false),
             Make("Classic", "Mappy's layout. Place search, teleports and the quest log are not available.",
                 new() { ["VisualStyle"] = Element(1) }, defaults.MapRounding, false, true),

@@ -210,7 +210,7 @@ public sealed unsafe class ZoneSwitchController : IDisposable {
 
     private void Finish(string result, bool clear = true) {
         decision = result;
-        Service.Log.Information("[Gratis zone] " + Diagnostics());
+        Service.Log.Information("[Waywind zone] " + Diagnostics());
         if (clear)
             attempt.Complete();
     }

@@ -47,18 +47,18 @@ public sealed class ScreenshotCapture : IDisposable {
         try {
             captureTask?.Wait(TimeSpan.FromSeconds(2));
         }
-        catch (Exception error) { Service.Log.Debug(error, "[Gratis] Screenshot capture ended with an error during unload."); }
+        catch (Exception error) { Service.Log.Debug(error, "[Waywind] Screenshot capture ended with an error during unload."); }
         CompleteReport(false);
     }
 
     private void Request(params string[] args) {
         if (args.Length > 1 || (args.Length == 1 && !args[0].Equals("map", StringComparison.OrdinalIgnoreCase))) {
-            ChatGui.PrintError("[Gratis] Usage: /gratis shot [map]");
+            ChatGui.PrintError("[Waywind] Usage: /waywind shot [map]");
             return;
         }
 
         if (Interlocked.CompareExchange(ref busy, 1, 0) != 0) {
-            ChatGui.PrintError("[Gratis] A screenshot is already pending.");
+            ChatGui.PrintError("[Waywind] A screenshot is already pending.");
             return;
         }
 
@@ -91,7 +91,7 @@ public sealed class ScreenshotCapture : IDisposable {
         try {
             Interlocked.Exchange(ref reportCompletion, null)?.Invoke(success);
         }
-        catch (Exception error) { Service.Log.Warning(error, "[Gratis] Could not update report screenshot status."); }
+        catch (Exception error) { Service.Log.Warning(error, "[Waywind] Could not update report screenshot status."); }
     }
 
     private void OnDraw() {
@@ -108,12 +108,12 @@ public sealed class ScreenshotCapture : IDisposable {
                 if (mapOnly) {
                     var map = System.MapWindow;
                     if (!map.IsOpen || !map.DrawConditions())
-                        throw new InvalidOperationException("Open the Gratis map before using /gratis shot map.");
+                        throw new InvalidOperationException("Open the Waywind map before using /waywind shot map.");
 
                     var visible = ImGui.Begin(map.WindowName);
                     try {
                         if (!visible)
-                            throw new InvalidOperationException("The Gratis map is collapsed.");
+                            throw new InvalidOperationException("The Waywind map is collapsed.");
                         var position = ImGui.GetWindowPos() - ImGui.GetMainViewport().Pos;
                         var size = ImGui.GetWindowSize();
                         mapBounds = new Rect {
@@ -160,7 +160,7 @@ public sealed class ScreenshotCapture : IDisposable {
                 Right = Math.Min(client.Right, map.Right), Bottom = Math.Min(client.Bottom, map.Bottom),
             } : client;
             if (crop.Right <= crop.Left || crop.Bottom <= crop.Top)
-                throw new InvalidOperationException("The Gratis map is outside the game client area.");
+                throw new InvalidOperationException("The Waywind map is outside the game client area.");
 
             var info = new BitmapInfo {
                 Size = 40, Width = client.Right, Height = -client.Bottom, Planes = 1,
@@ -211,8 +211,8 @@ public sealed class ScreenshotCapture : IDisposable {
                 File.Delete(old);
             }
 
-            Service.Log.Information($"[Gratis] Screenshot saved: {latest} (archive: {timestamped})");
-            Notify($"[Gratis] Screenshot saved: {latest}");
+            Service.Log.Information($"[Waywind] Screenshot saved: {latest} (archive: {timestamped})");
+            Notify($"[Waywind] Screenshot saved: {latest}");
         }
         catch (Exception exception) {
             ReportFailure(exception);
@@ -224,8 +224,8 @@ public sealed class ScreenshotCapture : IDisposable {
 
     private void ReportFailure(Exception exception) {
         CompleteReport(false);
-        Service.Log.Error(exception, "[Gratis] Screenshot capture failed.");
-        Notify($"[Gratis] Screenshot failed: {exception.Message}", true);
+        Service.Log.Error(exception, "[Waywind] Screenshot capture failed.");
+        Notify($"[Waywind] Screenshot failed: {exception.Message}", true);
     }
 
     private void Notify(string message, bool error = false) {

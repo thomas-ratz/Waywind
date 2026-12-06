@@ -16,12 +16,12 @@ internal sealed class ChromeDiagnosticCommand {
             ActivationPath = "/popups",
             Delegate = _ => {
                 PopupDiagnostics.Pending = line => diagnostics.ChatGui.Print(line);
-                diagnostics.ChatGui.Print("[Gratis] Popup capture armed; open a menu or hover a tooltip.");
+                diagnostics.ChatGui.Print("[Waywind] Popup capture armed; open a menu or hover a tooltip.");
             },
         });
         System.CommandManager.RegisterCommand(new CommandHandler {
             ActivationPath = "/chrome",
-            Delegate = _ => diagnostics.ChatGui.Print("[Gratis] "
+            Delegate = _ => diagnostics.ChatGui.Print("[Waywind] "
                 + MapDrawContext.Current.Chrome.TakeDiagnostics(System.SystemConfig, ImGui.GetTime())),
         });
     }

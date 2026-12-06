@@ -202,7 +202,7 @@ public sealed partial class QuestLogGame {
         .Where(e => e.Name.EndsWith(EntranceSuffix, StringComparison.OrdinalIgnoreCase))
         .ToLookup(e => e.Name[..^EntranceSuffix.Length].Trim(), e => e.Id, StringComparer.OrdinalIgnoreCase);
 
-    // Runs the door lookup for a map without needing its quest, for /gratis door.
+    // Runs the door lookup for a map without needing its quest, for /waywind door.
     public string DoorDiagnostics(uint mapId) {
         var map = Service.DataManager.GetExcelSheet<SheetMap>().GetRowOrDefault(mapId);
         var door = Door(0, new PlaceEntry("door-check", PlaceKind.Quest, "", "", mapId, 0));

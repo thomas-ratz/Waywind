@@ -21,7 +21,7 @@ public partial class MapRenderer {
         public float MaxRadius;
     }
 
-    // /gratis events: every quest objective record the game holds for the viewed territory, with the Map row and
+    // /waywind events: every quest objective record the game holds for the viewed territory, with the Map row and
     // world height it carries, and whether Gratis draws it. For a quest marker on the wrong floor, run this on that map.
     public unsafe string EventDiagnostics() {
         var agent = AgentMap.Instance();

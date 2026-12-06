@@ -40,7 +40,7 @@ internal sealed partial class DalamudMapDrawContext : MapDrawContext, IDisposabl
             if (!loggedBlurSuccess) {
                 loggedBlurSuccess = true;
                 Service.Log.Information(
-                    $"[Gratis] First blur callback recorded (strength {strength:0.##}); /gratis glass "
+                    $"[Waywind] First blur callback recorded (strength {strength:0.##}); /waywind glass "
                     + "reports recording status, not GPU completion.");
             }
             return true;
@@ -49,7 +49,7 @@ internal sealed partial class DalamudMapDrawContext : MapDrawContext, IDisposabl
             Blur.Failed(error, frame);
             if (!loggedBlurFailure) {
                 loggedBlurFailure = true;
-                Service.Log.Information("[Gratis] First blur recording failure; using tinted glass and retrying after "
+                Service.Log.Information("[Waywind] First blur recording failure; using tinted glass and retrying after "
                     + $"120 frames: {Blur.LastException}");
             }
             return false;

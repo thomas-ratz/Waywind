@@ -115,7 +115,7 @@ public sealed unsafe class AddonJournalController : IDisposable {
                     journalLog.Clear();
                     lastDraw = lastUpdate = lastAction = "";
                 }
-                Print($"[Gratis journal] debug={debug}");
+                Print($"[Waywind journal] debug={debug}");
                 Trace("debug", Native());
             },
         };
@@ -304,7 +304,7 @@ public sealed unsafe class AddonJournalController : IDisposable {
             : ref (transition == "Update" ? ref lastUpdate : ref lastAction));
         if ((transition is "PreDraw" or "Update" || deduplicate) && last == transition + data) return;
         last = transition + data;
-        var line = $"[Gratis journal] frame={updateFrame} {transition} {data}";
+        var line = $"[Waywind journal] frame={updateFrame} {transition} {data}";
         if (journalLog.Count == 64) journalLog.Dequeue();
         journalLog.Enqueue(line);
         Service.Log.Information(line);

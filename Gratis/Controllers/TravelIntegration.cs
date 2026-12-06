@@ -69,7 +69,7 @@ internal sealed class TravelIntegration {
         };
         System.CommandManager.RegisterCommand(new CommandHandler {
             ActivationPath = "/travel",
-            Delegate = _ => Chat.Print($"[Gratis] Lifestream detected={provider.Available} version={provider.Version} "
+            Delegate = _ => Chat.Print($"[Waywind] Lifestream detected={provider.Available} version={provider.Version} "
                 + $"busy={provider.IsBusy} last action={provider.LastAction}"),
         });
     }

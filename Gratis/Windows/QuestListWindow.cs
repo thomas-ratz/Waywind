@@ -21,7 +21,7 @@ public class QuestListWindow : Window {
         new UnacceptedQuestsTabItem(),
     ]);
 
-    public QuestListWindow() : base("Gratis Quest List Window", new Vector2(300.0f, 500.0f)) {
+    public QuestListWindow() : base("Waywind Quest List Window", new Vector2(300.0f, 500.0f)) {
         AdditionalInfoTooltip = "Current zone only";
     }
 

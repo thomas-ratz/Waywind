@@ -33,7 +33,7 @@ public static class UpdateNotice {
             return;
         var s = GratisTheme.ChromeScale;
         using var font = context.GetChromeFont(GratisTheme.TextSize * s, ChromeFontRole.Body)?.Push();
-        var label = $"Gratis {version} is out";
+        var label = $"Waywind {version} is out";
         var labelWidth = ImGui.CalcTextSize(label).X;
         var buttonSize = new Vector2(ImGui.CalcTextSize("Update").X + 24 * s, GratisTheme.ControlHeight * s - 8 * s);
         var closeSize = 28 * s;

@@ -31,7 +31,7 @@ public sealed class GratisPlugin : IDalamudPlugin {
 
         System.Teleporter = new Teleporter(Service.PluginInterface);
 
-        System.CommandManager = new CommandManager(Service.PluginInterface, "gratis");
+        System.CommandManager = new CommandManager(Service.PluginInterface, "waywind");
 
         System.MapRenderer = new MapRenderer.MapRenderer();
 
@@ -101,7 +101,7 @@ public sealed class GratisPlugin : IDalamudPlugin {
             step();
         }
         catch (global::System.Exception error) {
-            Service.Log.Error(error, "[Gratis] {Step} failed while unloading.", name);
+            Service.Log.Error(error, "[Waywind] {Step} failed while unloading.", name);
         }
     }
 

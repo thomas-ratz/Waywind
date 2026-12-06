@@ -46,13 +46,13 @@ public static partial class UnavailableReason {
         or "Markers.ShowAetherCurrents"
         or "Markers.ShowGatherWindows"
         or "QuestAreaColor"
-        or "QuestAreaOutlineColor" => "This setting requires the Gratis visual style.",
+        or "QuestAreaOutlineColor" => "This setting requires the Waywind visual style.",
         "FollowReturnToPlayer"
         or "Markers.Opacity"
-        or "MoveHandle" => "This setting requires the Gratis visual style.",
-        "FollowReturnTrigger" => "Use the Gratis style and enable Return to player after dragging.",
-        "FollowReturnIdleSeconds" => "Enable Return to player after dragging and choose the idle trigger in Gratis.",
-        "FollowReturnEaseMs" => "Enable Return to player after dragging and animations in Gratis.",
+        or "MoveHandle" => "This setting requires the Waywind visual style.",
+        "FollowReturnTrigger" => "Use the Waywind style and enable Return to player after dragging.",
+        "FollowReturnIdleSeconds" => "Enable Return to player after dragging and choose the idle trigger in Waywind.",
+        "FollowReturnEaseMs" => "Enable Return to player after dragging and animations in Waywind.",
         "QuestLogKeepOpenOnShow" => "Unpin the quest log to change this.",
         "OnlyIfViewingCurrentZone"
         or "SwitchInDuties" => "Enable automatic map switching first.",
@@ -61,7 +61,7 @@ public static partial class UnavailableReason {
         or "SmallAreaTextScale" => "Enable text labels first.",
         "LargeAreaTextOpacity"
         or "SmallAreaTextOpacity"
-        or "HideOverlappingLabels" => "Enable text labels in the Gratis style.",
+        or "HideOverlappingLabels" => "Enable text labels in the Waywind style.",
         "PlayerIconScale" => "Enable the player icon first.",
         "PlayerInnerHighlight" => "Enable the player icon and flat player arrow first.",
         "SoftConeLength"

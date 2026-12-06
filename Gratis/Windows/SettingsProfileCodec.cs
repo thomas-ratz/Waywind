@@ -109,7 +109,7 @@ public static class ProfileCodec {
             return false;
         }
         if (!text.StartsWith(Prefix, StringComparison.Ordinal)) {
-            error = "That is not a Gratis profile.";
+            error = "That is not a Waywind profile.";
             return false;
         }
         if (text.Length > SettingsProfileSet.MaxData) {

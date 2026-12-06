@@ -55,7 +55,7 @@ internal sealed unsafe class CoordinateShareGame {
 
     private void Link(string[] args) {
         if (!System.SystemConfig.IsGratis) {
-            Chat.Print("[Gratis] Map links are available in Gratis style.");
+            Chat.Print("[Waywind] Map links are available in Waywind style.");
             return;
         }
         var agent = AgentMap.Instance();
@@ -76,19 +76,19 @@ internal sealed unsafe class CoordinateShareGame {
             world = new(player.Position.X, player.Position.Z);
         }
         else {
-            Chat.Print("[Gratis] No player position is available.");
+            Chat.Print("[Waywind] No player position is available.");
             return;
         }
         var text = Text(map, world);
         if (map == 0 || territory == 0 || text.Length == 0) {
-            Chat.Print("[Gratis] No map position is available.");
+            Chat.Print("[Waywind] No map position is available.");
             return;
         }
         // Dalamud's integer constructor accepts world position * 1000; floats mean display coordinates.
         // https://github.com/goatcorp/Dalamud/blob/master/Dalamud/Game/Text/SeStringHandling/Payloads/MapLinkPayload.cs
         var payload = new MapLinkPayload(territory, map, (int)MathF.Round(world.X * 1000),
             (int)MathF.Round(world.Y * 1000));
-        var message = new SeStringBuilder().AddText("[Gratis] ").Add(payload).AddText(text).Add(
+        var message = new SeStringBuilder().AddText("[Waywind] ").Add(payload).AddText(text).Add(
             RawPayload.LinkTerminator).Build();
         Chat.Print(message);
         ImGui.SetClipboardText(text);

@@ -15,7 +15,7 @@ public sealed partial class PlaceIndexGame {
             System.MapWindow.ProcessingCommand = true;
         }
         MapDrawContext.Current.Story.Show(System.MapRenderer.Frame, Entries, Context);
-        Chat.Print("[Gratis] " + MapDrawContext.Current.Story.Diagnostics());
+        Chat.Print("[Waywind] " + MapDrawContext.Current.Story.Diagnostics());
         if (System.SystemConfig.IsGratis)
             System.MapWindow.IsOpen = true;
     }

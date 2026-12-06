@@ -42,7 +42,7 @@ public static class AetherCurrentsGame {
     private static bool Available => System.SystemConfig.IsGratis && Service.ClientState.IsLoggedIn
         && !Service.ClientState.IsPvP;
 
-    // Native call takes the AetherCurrent row id. Verified for indexing in game with `/gratis aether`.
+    // Native call takes the AetherCurrent row id. Verified for indexing in game with `/waywind aether`.
     private static unsafe bool Unlocked(uint currentId) =>
         PlayerState.Instance() is var state && state != null && state->IsAetherCurrentUnlocked(currentId);
 
@@ -85,7 +85,7 @@ public static class AetherCurrentsGame {
         return points = AetherProgress.Uncollected(Index.Points, map, Unlocked);
     }
 
-    // /gratis aether: whether the sheet join found a position for every field current, and whether the native
+    // /waywind aether: whether the sheet join found a position for every field current, and whether the native
     // unlock calls agree with the raw unlock bits for the current zone.
     public static unsafe string Diagnostics() {
         Ensure();

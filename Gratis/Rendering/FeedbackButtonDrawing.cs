@@ -9,14 +9,14 @@ using Dalamud.Bindings.ImGui;
 namespace Gratis.Rendering;
 
 public static class FeedbackLink {
-    private const string Repository = "https://github.com/t3sco/Gratis";
+    private const string Repository = "https://github.com/thomas-ratz/Waywind";
     public static Action<string>? Open { get; set; }
     public static Func<string>? BuildReport { get; set; }
 
     public static string Url() {
         var version = typeof(FeedbackLink).Assembly.GetName().Version?.ToString() ?? "unknown";
-        var body = $"Gratis version: {version}\n\n**What happened?**\n\n\n**What did you expect?**\n\n\n"
-            + "If it looks like a bug, `/gratis report` saves a file with details you can attach here.";
+        var body = $"Waywind version: {version}\n\n**What happened?**\n\n\n**What did you expect?**\n\n\n"
+            + "If it looks like a bug, `/waywind report` saves a file with details you can attach here.";
         return $"{Repository}/issues/new?body={Uri.EscapeDataString(body)}";
     }
 }
@@ -61,11 +61,10 @@ public static class FeedbackButtonDrawing {
         var list = ImGui.GetWindowDrawList();
         MapWindowDrawing.DrawSurface(list, pos, pos + size, GratisTheme.Radius.Card * s);
         ImGui.SetCursorScreenPos(pos);
-        if (ChromeControls.IconButton("##feedback", GratisIcons.MessageSquare, "Send feedback / bug reports", size,
+        if (ChromeControls.IconButton("##feedback", GratisIcons.MessageSquare, "Report a bug or send feedback on GitHub", size,
                 windowBounds: MapToolbarDrawing.WindowBounds, radius: GratisTheme.Radius.Card * s)) {
-            FeedbackSender.Reset();
-            sentHandled = false;
-            ImGui.OpenPopup(Popup);
+            // Waywind: no feedback relay of its own, so the button opens a GitHub issue instead of the popup.
+            FeedbackLink.Open?.Invoke(FeedbackLink.Url());
         }
         DrawPopup(bounds);
     }

@@ -13,7 +13,7 @@ namespace Gratis.Windows;
 public class FlagHistoryWindow : Window {
     private static float FlagElementHeight => 95.0f * ImGuiHelpers.GlobalScale;
 
-    public FlagHistoryWindow() : base("Gratis Flag History Window", new Vector2(400.0f, 400.0f)) {
+    public FlagHistoryWindow() : base("Waywind Flag History Window", new Vector2(400.0f, 400.0f)) {
     }
 
     protected override void DrawContents() {

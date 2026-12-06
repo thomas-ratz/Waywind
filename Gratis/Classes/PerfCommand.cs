@@ -9,7 +9,7 @@ using Gratis.Rendering;
 
 namespace Gratis.Classes;
 
-// /gratis perf [seconds]: times Gratis's own draw while the map is open. The first third times the whole map window
+// /waywind perf [seconds]: times Gratis's own draw while the map is open. The first third times the whole map window
 // alone, which is close to what Dalamud's plugin stats show; the rest times each part, which costs a little extra.
 internal sealed class PerfCommand : IDisposable {
     [PluginService] private IChatGui ChatGui { get; set; } = null!;
@@ -48,7 +48,7 @@ internal sealed class PerfCommand : IDisposable {
 
     private void Start(int seconds) {
         if (phase != Phase.Idle) {
-            ChatGui.Print("[Gratis] perf is already sampling.");
+            ChatGui.Print("[Waywind] perf is already sampling.");
             return;
         }
         totalSeconds = Math.Max(2, seconds / 3);
@@ -70,7 +70,7 @@ internal sealed class PerfCommand : IDisposable {
         phase = Phase.Total;
         phaseEnds = Environment.TickCount64 + totalSeconds * 1000L;
         Service.Framework.Update += OnUpdate;
-        ChatGui.Print($"[Gratis] perf: sampling for {seconds}s. Keep the map open and use it as you normally would.");
+        ChatGui.Print($"[Waywind] perf: sampling for {seconds}s. Keep the map open and use it as you normally would.");
     }
 
     private static (int, int, int, double) GcNow() => (GC.CollectionCount(0), GC.CollectionCount(1),
@@ -187,7 +187,7 @@ internal sealed class PerfCommand : IDisposable {
 
     private void Report(BenchmarkProbe.Counter window) {
         if (totalFrames == 0) {
-            ChatGui.Print("[Gratis] perf: the map was not drawn while sampling. Open the map and run /gratis perf again.");
+            ChatGui.Print("[Waywind] perf: the map was not drawn while sampling. Open the map and run /waywind perf again.");
             return;
         }
         var scale = 1000.0 / Stopwatch.Frequency;
@@ -226,8 +226,8 @@ internal sealed class PerfCommand : IDisposable {
             : "";
         var spread = firstWorst + $" Frames without section timers: {Spread(totalFrameMs)}. With: {Spread(detailFrameMs)}."
             + $" GC while sampling, first phase: {gcNoTimers}; second phase: {GcSince(gcAtSwitch)}.";
-        Service.Log.Information("[Gratis] " + summary + spread + slowParts + worst + " Context: " + context + detail);
-        ChatGui.Print("[Gratis] " + summary + spread + slowParts + worst + " Full breakdown is in dalamud.log.");
+        Service.Log.Information("[Waywind] " + summary + spread + slowParts + worst + " Context: " + context + detail);
+        ChatGui.Print("[Waywind] " + summary + spread + slowParts + worst + " Full breakdown is in dalamud.log.");
     }
 
     public void Dispose() {

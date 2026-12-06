@@ -19,7 +19,7 @@ public static class SettingsQuestLogJournal {
         ImGui.SetCursorScreenPos(start + new Vector2(pad));
         ImGui.BeginGroup();
         ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + width - pad * 2);
-        ImGui.TextWrapped("Open the Gratis Quest Log from your Journal key, Duty menu, /journal or quest links.");
+        ImGui.TextWrapped("Open the Waywind Quest Log from your Journal key, Duty menu, /journal or quest links.");
         var changed = SettingsTheme.Toggle("##journal-replacement", ref config.QuestLogReplaceJournal);
 #if GRATIS_PREVIEW
         var min = ImGui.GetItemRectMin();
@@ -27,7 +27,7 @@ public static class SettingsQuestLogJournal {
         ToggleBounds = new(min.X, min.Y, max.X, max.Y);
 #endif
         ImGui.SameLine();
-        ImGui.TextWrapped("Use the Gratis Quest Log instead of the game's Journal");
+        ImGui.TextWrapped("Use the Waywind Quest Log instead of the game's Journal");
         ImGui.PopTextWrapPos();
         ImGui.EndGroup();
         var bottom = ImGui.GetItemRectMax().Y + pad;

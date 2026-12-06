@@ -25,7 +25,7 @@ internal sealed class MapContentCache(Func<string, MapColourPixels> load) : IDis
                 }
                 catch (Exception error) {
                     Service.Log.Warning(error,
-                        "[Gratis] Small-room content scan unavailable; using map/player extents.");
+                        "[Waywind] Small-room content scan unavailable; using map/player extents.");
                     return null;
                 }
             });

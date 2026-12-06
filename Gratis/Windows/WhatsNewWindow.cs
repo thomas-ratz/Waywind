@@ -14,7 +14,7 @@ public sealed class WhatsNewWindow : Window {
     private SettingsTheme? theme;
     private bool focusOnOpen;
 
-    public WhatsNewWindow() : base("Gratis what's new###GratisWhatsNewWindow",
+    public WhatsNewWindow() : base("Waywind what's new###GratisWhatsNewWindow",
         new Vector2(WhatsNewPanel.Width, WhatsNewPanel.Height), true) {
         Flags |= WhatsNewPanel.Flags | ImGuiWindowFlags.NoFocusOnAppearing;
         DisableWindowSounds = true;

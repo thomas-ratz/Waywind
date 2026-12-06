@@ -65,9 +65,14 @@ not affiliated with or endorsed by Square Enix.
 
 Design inspiration, with no code taken: the WoW addon OpenMap (seamless region view idea).
 
-## Changes in this fork
+## Waywind
 
-This branch of thomas-ratz/Gratis is modified from t3sco's Gratis: an Unlocks panel in the Quest
-Log (unlocks grouped by duty type and level, quest routes, tracking an unlock with a map marker,
-job icons) and smaller quest log and map tweaks. These changes are by thomas-ratz, under the same
-AGPL-3.0 licence.
+Waywind (https://github.com/thomas-ratz/Waywind) is a fork of Gratis by t3sco, renamed so it can
+be installed from its own repository. Changes from Gratis, by thomas-ratz, under the same AGPL-3.0
+licence:
+
+- The plugin name, internal name, assembly name, command (/waywind) and visible text say Waywind.
+  The code namespaces are still Gratis, so the history and upstream changes stay easy to follow.
+- An Unlocks panel in the Quest Log (unlocks grouped by duty type and level, quest routes,
+  tracking an unlock with a map marker, job icons), and smaller quest log and map tweaks.
+- The feedback button opens a GitHub issue on Waywind instead of sending to Gratis's feedback relay.

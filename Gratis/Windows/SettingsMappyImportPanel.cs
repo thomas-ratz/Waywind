@@ -87,13 +87,13 @@ internal static class MappyImportPanel {
             ImGui.TextDisabled(notice);
         if (found is not { Data: { } data } scan)
             return false;
-        var adjusted = scan.Adjusted > 0 ? $" ({scan.Adjusted} adjusted to fit Gratis's ranges)" : "";
+        var adjusted = scan.Adjusted > 0 ? $" ({scan.Adjusted} adjusted to fit Waywind's ranges)" : "";
         ImGui.TextWrapped($"Found Mappy settings. {Settings(scan.Changes)} can be imported{adjusted}.");
         ImGui.PushStyleColor(ImGuiCol.Text, GratisTheme.Secondary);
         if (scan.Groups is { Count: > 0 })
             ImGui.TextWrapped("Includes " + string.Join(", ", scan.Groups) + ".");
         ImGui.TextWrapped("Not imported: window position, per-icon choices, flag history, character details.");
-        ImGui.TextWrapped("Gratis is a rework of Mappy by MidoriKami. This copies your Mappy settings once; Mappy is "
+        ImGui.TextWrapped("Waywind (via Waywind) is a rework of Mappy by MidoriKami. This copies your Mappy settings once; Mappy is "
             + "not changed or used afterwards.");
         ImGui.PopStyleColor();
         var inner = MathF.Max(1, half - ImGui.GetStyle().FramePadding.X * 2);

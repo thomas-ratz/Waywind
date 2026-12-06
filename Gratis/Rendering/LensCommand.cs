@@ -26,14 +26,14 @@ internal sealed class LensCommand : global::System.IDisposable {
                     }
                 }
                 var model = MapDrawContext.Current.Visibility;
-                ChatGui.Print($"[Gratis] lens={config.ActiveLens}; effective={model.EffectiveLens}; "
+                ChatGui.Print($"[Waywind] lens={config.ActiveLens}; effective={model.EffectiveLens}; "
                     + $"auto={config.LensAuto}; tint={config.LensTintsMap}; peek={config.PeekKey} "
                     + $"({model.Peek}); cycleKey={config.LensCycleKey}; "
                     + $"custom={config.CustomLenses?.Count ?? 0}. Priority markers can only be hidden "
                     + "by an explicit category mute.");
-                ChatGui.Print("[Gratis] " + DutyDiagnostics());
+                ChatGui.Print("[Waywind] " + DutyDiagnostics());
                 for (var i = 0; i < MarkerVisibility.GroupCount; i++)
-                    ChatGui.Print($"[Gratis] {MarkerVisibility.Names[i]}: {model.State((MarkerGroup)i)}, "
+                    ChatGui.Print($"[Waywind] {MarkerVisibility.Names[i]}: {model.State((MarkerGroup)i)}, "
                         + $"count={model.Counts[i]}, filter={model.Overrides[i]?.ToString() ?? "lens"}");
             }
         };

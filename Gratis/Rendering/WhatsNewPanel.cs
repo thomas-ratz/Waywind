@@ -95,7 +95,7 @@ public sealed class WhatsNewPanel {
         var origin = ImGui.GetCursorScreenPos();
         var width = ImGui.GetContentRegionAvail().X;
         using (SettingsTheme.Font(24, ChromeFontRole.Title))
-            ImGui.TextUnformatted("Gratis");
+            ImGui.TextUnformatted("Waywind");
         using (SettingsTheme.Font(14)) {
             ImGui.TextColored(GratisTheme.Secondary, "What's new");
         }

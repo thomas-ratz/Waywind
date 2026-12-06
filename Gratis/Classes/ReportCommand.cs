@@ -53,11 +53,11 @@ internal sealed class ReportCommand : IDisposable {
                 success => Write(success ? $"Saved alongside this report: {stem}.png"
                     : "Unavailable: map capture failed (see recent warnings/errors).")))
                 Write("Unavailable: capture busy, map closed, or a text-entry overlay is open.");
-            ChatGui.Print($"[Gratis] Report saved: {path}");
+            ChatGui.Print($"[Waywind] Report saved: {path}");
         }
         catch (Exception error) {
-            Service.Log.Error(error, "[Gratis] Diagnostic report could not be written.");
-            ChatGui.PrintError("[Gratis] Could not write the diagnostic report; see the plugin log.");
+            Service.Log.Error(error, "[Waywind] Diagnostic report could not be written.");
+            ChatGui.PrintError("[Waywind] Could not write the diagnostic report; see the plugin log.");
         }
     }
 

@@ -29,7 +29,7 @@ internal sealed class UpdateWatcher : IDisposable {
                         ? found.Version.ToString() : "";
                 }
                 catch (Exception error) when (error is not OperationCanceledException) {
-                    Service.Log.Debug(error, "[Gratis] Update check failed.");
+                    Service.Log.Debug(error, "[Waywind] Update check failed.");
                 }
                 await Task.Delay(Interval, stop.Token).ConfigureAwait(false);
             }

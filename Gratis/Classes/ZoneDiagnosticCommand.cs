@@ -13,7 +13,7 @@ internal sealed class ZoneDiagnosticCommand {
         Service.PluginInterface.Inject(command);
         System.CommandManager.RegisterCommand(new CommandHandler {
             ActivationPath = "/zone",
-            Delegate = _ => command.ChatGui.Print("[Gratis zone] " + controller.Diagnostics()),
+            Delegate = _ => command.ChatGui.Print("[Waywind zone] " + controller.Diagnostics()),
         });
         System.CommandManager.RegisterCommand(new CommandHandler {
             ActivationPath = "/reload",

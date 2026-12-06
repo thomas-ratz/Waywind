@@ -36,7 +36,7 @@ internal static class PopupDiagnostics {
         var viewport = ImGui.GetWindowViewport();
         var style = ImGui.GetStyle();
         var list = ImGui.GetWindowDrawList();
-        var line = $"[Gratis popups] kind={kind} name={Marshal.PtrToStringUTF8((nint)window.Name)} "
+        var line = $"[Waywind popups] kind={kind} name={Marshal.PtrToStringUTF8((nint)window.Name)} "
             + $"flags={window.Flags} (0x{(uint)window.Flags:X}) NoBackground={window.Flags.HasFlag(ImGuiWindowFlags.NoBackground)} "
             + $"viewport={viewport.ID:X} main={ImGui.GetMainViewport().ID:X} secondary={viewport.ID != ImGui.GetMainViewport().ID} "
             + $"owned={window.ViewportOwned} ViewportFlags={viewport.Flags} config={ImGui.GetIO().ConfigFlags} "

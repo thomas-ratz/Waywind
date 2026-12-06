@@ -61,14 +61,14 @@ public sealed partial class PlaceIndexGame : IPaletteSource, IDisposable {
         System.CommandManager.RegisterCommand(new CommandHandler { ActivationPath = "/find", Delegate = Find });
         RegisterStoryAction();
         System.CommandManager.RegisterCommand(new CommandHandler {
-            ActivationPath = "/triad", Delegate = _ => Chat.Print("[Gratis triad] " + TripleTriadGame.Diagnostics())
+            ActivationPath = "/triad", Delegate = _ => Chat.Print("[Waywind triad] " + TripleTriadGame.Diagnostics())
         });
         System.CommandManager.RegisterCommand(new CommandHandler {
             ActivationPath = "/nearest", Delegate = _ => {
                 Refresh();
-                Chat.Print($"[Gratis] nearest map={Context.MapId} "
+                Chat.Print($"[Waywind] nearest map={Context.MapId} "
                     + $"player={Context.Player?.ToString() ?? "unavailable on this map"} indexed={Entries.Count()} "
-                    + $"frame-markers={MapDrawContext.Current.MarkerTargets.Targets.Count}; use /gratis "
+                    + $"frame-markers={MapDrawContext.Current.MarkerTargets.Targets.Count}; use /waywind "
                     + "find nearest <thing>");
             }
         });
@@ -362,9 +362,9 @@ public sealed partial class PlaceIndexGame : IPaletteSource, IDisposable {
         Refresh();
         var found = PlaceSearch.Find(Entries, string.Join(' ', args), PlaceKind.All, Context, new Dictionary<string,
             long>(), Access, System.SystemConfig.PaletteShowUnattuned);
-        Chat.Print($"[Gratis] {found.Length} places{(Building ? " (index building)" : "")}");
+        Chat.Print($"[Waywind] {found.Length} places{(Building ? " (index building)" : "")}");
         foreach (var result in found.Take(8))
-            Chat.Print($"[Gratis] {result.Place.Name} — {result.Place.Subtitle} (map {result.Place.MapId})"
+            Chat.Print($"[Waywind] {result.Place.Name} — {result.Place.Subtitle} (map {result.Place.MapId})"
                 + (result.Place.Kind == PlaceKind.Aetheryte ? result.Access.Attuned ? " [Attuned]" : " [Not attuned]"
                     : ""));
     }

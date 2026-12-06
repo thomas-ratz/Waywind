@@ -15,7 +15,7 @@ internal sealed class PvpDiagnosticCommand : IDisposable {
         command = new CommandHandler {
             ActivationPath = "/pvp", Delegate = _ => {
                 MapDrawContext.Current.SynchronizePvp();
-                ChatGui.Print("[Gratis PvP] " + MapDrawContext.Current.Pvp.Diagnostics());
+                ChatGui.Print("[Waywind PvP] " + MapDrawContext.Current.Pvp.Diagnostics());
             }
         };
         System.CommandManager.RegisterCommand(command);

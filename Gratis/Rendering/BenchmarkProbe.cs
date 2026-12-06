@@ -8,7 +8,7 @@ internal enum BenchmarkSection {
     Window, Texture, CollectMarkers, MarkerFlush, MapLabels, TextMeasure, TextDraw,
     QuestPrepare, QuestList, QuestRow, QuestSummary, ItemTooltip, Search, Palette, Settings, Surface, HoverCard,
     Stroke, Glass, Toolbar, Coordinates, LocationPrepare, MarkerDraw, MarkerTooltip, FontPush, FontLookup, Label,
-    // Game-side collection, timed by /gratis perf.
+    // Game-side collection, timed by /waywind perf.
     HoverText, HoverQueue, PaletteFind, PaletteBrowse, PaletteNearby, PaletteRows, Enemies, StaticMarkers, DynamicMarkers, GameObjects, GroupMembers, OtherMarkers, PlayerArrow, MapImage, PaletteOpen,
 }
 
@@ -20,7 +20,7 @@ internal static class BenchmarkProbe {
     private static readonly long[] ChildTicks = new long[64], ChildBytes = new long[64];
     private static int depth;
     public static bool Enabled { get; set; }
-    // Sections being timed; the harness times all of them, /gratis perf starts with the window alone.
+    // Sections being timed; the harness times all of them, /waywind perf starts with the window alone.
     public static ulong Mask { get; set; } = ulong.MaxValue;
     public static bool Counts(BenchmarkSection section) => Enabled && (Mask & 1UL << (int)section) != 0;
     public static void Reset() {

@@ -9,7 +9,7 @@ namespace Gratis.Windows;
 public class ConfigurationWindow : Window {
     private readonly SettingsLayout layout = new();
 
-    public ConfigurationWindow() : base("Gratis###GratisSettingsWindow", new Vector2(780, 620)) {
+    public ConfigurationWindow() : base("Waywind###GratisSettingsWindow", new Vector2(780, 620)) {
         System.CommandManager.RegisterCommand(new CommandHandler {
             Delegate = _ => System.ConfigWindow.Toggle(), ActivationPath = "/",
         });

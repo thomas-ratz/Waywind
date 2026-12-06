@@ -20,7 +20,7 @@ namespace Gratis.Windows;
 public class FateListWindow : Window {
     private static float ElementHeight => 48.0f * ImGuiHelpers.GlobalScale;
 
-    public FateListWindow() : base("Gratis Fate List Window", new Vector2(300.0f, 400.0f)) {
+    public FateListWindow() : base("Waywind Fate List Window", new Vector2(300.0f, 400.0f)) {
     }
 
     public override void Update() {

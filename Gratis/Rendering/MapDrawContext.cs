@@ -109,7 +109,7 @@ public abstract class MapDrawContext {
         DrawBinding.TryGlyphBounds(ImGui.GetFont(), glyph, out bounds);
     public virtual string IconFontDiagnostics() => "icon-fonts=host-unavailable";
     public virtual string TextDiagnostics() => $"text face={(Config.IsGratis ? "Geist-Regular" : "Classic")} "
-        + $"legacyFontChoice={Config.FrameFont}(ignored-in-Gratis) uiScale={GlobalScale:0.###} "
+        + $"legacyFontChoice={Config.FrameFont}(ignored-in-Waywind) uiScale={GlobalScale:0.###} "
         + "nativePixels=true positionSnap=integer "
         + $"sizeLadder=[{string.Join(",", TextDrawing.Sizes)}] {TextDrawing.LastDraw}";
     public abstract bool IconButton(ToolbarAction action, string id, string tooltip);

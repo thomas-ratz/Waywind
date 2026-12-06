@@ -18,7 +18,7 @@ internal sealed unsafe class GameContextMenuActions : IContextMenuActions {
         System.CommandManager.RegisterCommand(new CommandHandler {
             ActivationPath = "/context", Delegate = _ => {
                 var ui = MapDrawContext.Current.ContextMenu;
-                Chat.Print($"[Gratis] context enabled={System.SystemConfig.GratisContextMenu} "
+                Chat.Print($"[Waywind] context enabled={System.SystemConfig.GratisContextMenu} "
                     + $"open={ui.IsOpen} capture={ui.CapturesInput} world={ui.World} "
                     + $"marker={ui.Marker?.IconId} last={ui.LastAction}");
             }

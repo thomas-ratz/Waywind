@@ -70,7 +70,7 @@ public static class DiagnosticReport {
             var remaining = BodyLimit - text.Length;
             text.Append(line.AsSpan(0, Math.Min(line.Length, Math.Max(0, remaining - 1)))).Append('\n');
         }
-        Line("# Gratis diagnostic report");
+        Line("# Waywind diagnostic report");
         Line($"UTC: {DateTimeOffset.UtcNow:O}");
         var commit = context.Commit.Length is >= 7 and <= 64 && context.Commit.All(Uri.IsHexDigit)
             ? context.Commit[..Math.Min(12, context.Commit.Length)] : "unknown";
@@ -124,7 +124,7 @@ public static class DiagnosticReport {
         }
         Settings(context.Settings, defaults, typeof(SystemConfig), "", 0);
         Line();
-        Line("## Recent Gratis warnings/errors (newest first; maximum 200)");
+        Line("## Recent Waywind warnings/errors (newest first; maximum 200)");
         var logs = context.RecentLogs.Take(ReportLogBuffer.Capacity).ToArray();
         if (logs.Length == 0)
             Line("None recorded in this plugin session.");

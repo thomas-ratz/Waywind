@@ -25,7 +25,7 @@ internal sealed unsafe class FlagArrivalGame : IFlagArrivalSource, IDisposable {
         System.CommandManager.RegisterCommand(new CommandHandler {
             ActivationPath = "/flag", Delegate = _ => {
                 var state = MapDrawContext.Current.FlagArrival.State;
-                Chat.Print($"[Gratis] flag enabled={System.SystemConfig.FlagArrival} "
+                Chat.Print($"[Waywind] flag enabled={System.SystemConfig.FlagArrival} "
                     + $"radius={System.SystemConfig.FlagArrivalRadius:0.0}y "
                     + $"active={state.Flag} distance={state.Distance:0.0} dwell={state.Dwell:0.00}/1.5s "
                     + $"arrived={state.Arrived} "

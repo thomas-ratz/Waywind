@@ -135,9 +135,9 @@ public sealed partial class QuickSetup {
     private void Body(SystemConfig config) {
         switch (page) {
             case QuickSetupStep.Welcome:
-                Heading("Welcome to Gratis");
+                Heading("Welcome to Waywind");
                 Para("Pick a look and a few options. Each one applies as you choose it.");
-                Para("Gratis is a fork of Mappy by MidoriKami, shared under the AGPL.", GratisTheme.Secondary);
+                Para("Waywind is a fork of Waywind by t3sco, itself a fork of Mappy by MidoriKami, shared under the AGPL.", GratisTheme.Secondary);
                 Footer(false, false, "Next", true);
                 break;
             case QuickSetupStep.Look:
@@ -158,7 +158,7 @@ public sealed partial class QuickSetup {
                 break;
             default:
                 Heading("You're set");
-                Para("Settings are under the gear on the toolbar, or type /gratis.");
+                Para("Settings are under the gear on the toolbar, or type /waywind.");
                 Footer(true, false, "Finish", false);
                 break;
         }
@@ -320,7 +320,7 @@ public sealed partial class QuickSetup {
         for (var i = 0; draw && i < 2; i++) {
             var game = i == 0;
             var style = game ? MarkerIconStyle.Game : MarkerIconStyle.Icons;
-            var label = game ? "Game icons" : "Gratis icons";
+            var label = game ? "Game icons" : "Waywind icons";
             var min = new Vector2(fx + i * (width + Gap * fs), fy);
             ImGui.SetCursorScreenPos(min);
             ImGui.PushID(slots);

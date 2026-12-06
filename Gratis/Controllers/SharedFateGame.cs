@@ -54,7 +54,7 @@ public sealed unsafe class SharedFateGame : ISharedFateSource {
             // Keep the last good snapshot rather than throwing from inside the draw.
             if (!failureLogged) {
                 failureLogged = true;
-                Service.Log.Warning(error, "[Gratis] Could not read the Shared FATE data.");
+                Service.Log.Warning(error, "[Waywind] Could not read the Shared FATE data.");
             }
         }
     }
